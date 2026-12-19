@@ -1,0 +1,53 @@
+#sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: whitesmoke;
+    overflow-x: hidden;
+    transition: 0.3s;
+    padding-top: 20px;
+}
+
+#sidebar a {
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 18px;
+    color: black;
+    display: block;
+}
+
+#sidebar a:hover {
+    background-color: lightgray;
+}
+
+.close-btn {
+    font-size: 24px;
+    text-align: right;
+    cursor: pointer;
+    padding-right: 20px;
+}
+
+.menu-btn {
+    background: none;
+    border: 1px solid black;
+    cursor: pointer;
+    padding: 4px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.menu-btn img {
+    display: block;
+    width: 30px;
+    height: 30px;
+}
+
+.hover-logo {
+    display: block;
+    margin: 0 auto 15px auto;
+    cursor: pointer;
+}
