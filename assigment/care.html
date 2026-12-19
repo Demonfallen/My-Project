@@ -1,0 +1,67 @@
+
+<html>
+<head>
+    <title>Travel Booking Form</title>
+    <style>
+        form {
+            display: inline-block;
+            text-align: left;
+        }
+        label {
+            display: inline-block;
+            width: 150px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <h2>Travel Plan Booking Form</h2>
+    <form>
+
+        <label>Name:</label>
+        <input type="text" name="name">
+        <br><br>
+
+        <label>Address:</label>
+        <textarea name="address" rows="3" cols="20"></textarea>
+        <br><br>
+
+        <label>Contact No.:</label>
+        <input type="tel" name="contact">
+        <br><br>
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        <label>Preferred Season:</label>
+        <input type="checkbox" name="season" value="Summer"> Summer
+        <input type="checkbox" name="season" value="Winter"> Winter
+        <input type="checkbox" name="season" value="Monsoon"> Monsoon
+        <br><br>
+
+        <label>Location Type:</label>
+        <select name="location">
+            <option>Select Location</option>
+            <option>Hill Station</option>
+            <option>Beach</option>
+            <option>Historical Place</option>
+            <option>Adventure Place</option>
+        </select>
+        <br><br>
+
+        <label>Number of Persons:</label>
+        <input type="number" name="persons">
+        <br><br>
+
+        <label>Travel Date:</label>
+        <input type="date" name="date">
+        <br><br>
+
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+        </center>
+    </form>
+</body>
+</html>
