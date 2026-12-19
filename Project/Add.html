@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Expense</title>
+  <link rel="stylesheet" href="side.css">
+  <script src="side.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background-color: whitesmoke;
+      font-family: Arial;
+    }
+
+    .main-content {
+      margin-left: 240px;
+      padding: 30px;
+    }
+
+    .box {
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px gray;
+      width: 300px;
+      margin: auto;
+    }
+
+    h2 {
+      color: darkslategray;
+      text-align: center;
+      margin-top: 0;
+    }
+
+    label {
+      font-weight: bold;
+      color: dimgray;
+      font-size: 14px;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      border: 1px solid gray;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: green;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: darkgreen;
+    }
+
+    .summary {
+      background-color: honeydew;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 15px;
+      font-size: 14px;
+      color: darkgreen;
+    }
+
+    .summary p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+ <div id="sidebar">
+    <div class="close-btn" onclick="closeNav()">✖</div>
+    <a href="main.html">
+        <img src="Powder blue logo.png" width="115" height="120" class="hover-logo">
+    </a>
+    <a href="main.html">🏠 Home</a>
+    <a href="history.html">📜 History</a>
+    <a href="categories.html">🗂️ Categories</a>
+    <a href="Add.html">➕ Add</a>
+</div>
+
+  <!-- Main Page Header Table -->
+<table width="100%" bgcolor="powderblue" cellpadding="25">
+    <tr>
+        <td width="10%">
+            <button class="menu-btn" onclick="openNav()"><img src="side.png" width="30" height="30"></button>
+        </td>
+        <td align="center" width="90%">
+            <font size="8"><b>🎓 BachatBuddy 🎓</b></font>
+            <br>
+            <font size="5">Your Pocket's Smartest Buddy</font>
+        </td>
+    </tr>
+</table>
+
+  <div class="main-content">
+    <div class="box">
+      <h2>Add Expense</h2>
+
+      <form onsubmit="saveBudget(); return false;">
+        <label>Set Budget (₹):</label>
+        <input type="number" id="budgetInput">
+        <button type="submit">Save Budget</button>
+      </form>
+
+      <hr>
+
+      <form onsubmit="addExpense(); return false;">
+        <label>Expense Name:</label>
+        <input type="text" id="nameInput">
+
+        <label>Category:</label>
+        <select id="catInput">
+          <option>Traveling</option>
+          <option>Shopping</option>
+          <option>Transport</option>
+          <option>Food</option>
+          <option>Others</option>
+        </select>
+
+        <label>Amount (₹):</label>
+        <input type="number" id="amountInput">
+
+        <label>Date:</label>
+        <input type="date" id="dateInput">
+
+        <button type="submit">Add Expense</button>
+      </form>
+
+      <div class="summary">
+        <p>Budget: ₹<span id="bText">0</span></p>
+        <p>Spent: ₹<span id="sText">0</span></p>
+        <p>Remaining: ₹<span id="rText">0</span></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var budget = localStorage.getItem("savedBudget");
+    var data = localStorage.getItem("savedExpenses");
+    var spent = 0;
+
+    if (budget == null) {
+      budget = 0;
+    }
+
+    if (data != null) {
+      var list = JSON.parse(data);
+
+      for (var i = 0; i < list.length; i++) {
+        spent = spent + Number(list[i].amount);
+      }
+    }
+
+    document.getElementById("bText").innerHTML = budget;
+    document.getElementById("sText").innerHTML = spent;
+    document.getElementById("rText").innerHTML = budget - spent;
+
+    if (budget > 0) {
+      document.getElementById("budgetInput").value = budget;
+    }
+
+    function saveBudget() {
+      var b = document.getElementById("budgetInput").value;
+      budget = Number(b);
+      localStorage.setItem("savedBudget", budget);
+
+      document.getElementById("bText").innerHTML = budget;
+      document.getElementById("rText").innerHTML = budget - spent;
+
+      alert("Budget Saved!");
+    }
+
+    function addExpense() {
+      var name = document.getElementById("nameInput").value;
+      var cat = document.getElementById("catInput").value;
+      var amt = document.getElementById("amountInput").value;
+      var date = document.getElementById("dateInput").value;
+
+      if (name == "" || amt == "" || date == "") {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      var old = localStorage.getItem("savedExpenses");
+      var allExpenses = [];
+
+      if (old != null) {
+        allExpenses = JSON.parse(old);
+      }
+
+      var item = {
+        name: name,
+        category: cat,
+        amount: amt,
+        date: date
+      };
+
+      allExpenses.push(item);
+      localStorage.setItem("savedExpenses", JSON.stringify(allExpenses));
+
+      alert("Expense Added!");
+      location.reload();
+    }
+  </script>
+
+</body>
+</html>

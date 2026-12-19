@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Categories</title>
+    <link rel="stylesheet" href="side.css">
+    <script src="side.js"></script>
+    <style>
+        .content-box {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px gray;
+            width: 500px;
+            margin: auto;
+        }
+
+        h2 {
+            color: darkslategray;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .cat-card {
+            background-color: whitesmoke;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 1px solid lightgray;
+            cursor: pointer;
+        }
+
+        .cat-header {
+            font-weight: bold;
+            color: darkslategray;
+        }
+
+        .history-list {
+            display: none;
+            margin-top: 10px;
+            border-top: 1px dashed silver;
+            padding-top: 8px;
+        }
+
+        .history-item {
+            font-size: 13px;
+            color: dimgray;
+        }
+    </style>
+</head>
+<body bgcolor="whitesmoke" style="margin: 0;">
+<div id="sidebar">
+    <div class="close-btn" onclick="closeNav()">✖</div>
+    <a href="main.html">
+        <img src="Powder blue logo.png" width="115" height="120" class="hover-logo">
+    </a>
+    <a href="main.html">🏠 Home</a>
+    <a href="history.html">📜 History</a>
+    <a href="categories.html">🗂️ Categories</a>
+    <a href="Add.html">➕ Add</a>
+</div>
+
+<!-- Main Page Header Table -->
+<table width="100%" bgcolor="powderblue" cellpadding="25">
+    <tr>
+        <td width="10%">
+            <button class="menu-btn" onclick="openNav()"><img src="side.png" width="30" height="30"></button>
+        </td>
+        <td align="center" width="90%">
+            <font size="8"><b>🎓 BachatBuddy 🎓</b></font>
+            <br>
+            <font size="5">Your Pocket's Smartest Buddy</font>
+        </td>
+    </tr>
+</table>
+
+<div class="content-box">
+    <div class="box">
+        <h2>Category Spending</h2>
+        <div id="categoryContainer"></div>
+    </div>
+</div>
+
+<script>
+    var data = localStorage.getItem("savedExpenses");
+    var box = document.getElementById("categoryContainer");
+
+    if (data == null) {
+        box.innerHTML = "<p style='text-align:center;'>No expenses yet!</p>";
+    } else {
+        var list = JSON.parse(data);
+        var cats = ["Traveling", "Shopping", "Transport", "Food", "Others"];
+        var finalHTML = "";
+
+        for (var i = 0; i < cats.length; i++) {
+            var thisCat = cats[i];
+            var total = 0;
+            var items = "";
+
+            for (var j = 0; j < list.length; j++) {
+                if (list[j].category == thisCat) {
+                    total = total + Number(list[j].amount);
+
+                    items += "<table width='100%' class='history-item'><tr>";
+                    items += "<td>📝 " + list[j].name + " (" + list[j].date + ")</td>";
+                    items += "<td align='right'><font color='darkred'>₹" + list[j].amount + "</font></td>";
+                    items += "</tr></table>";
+                }
+            }
+
+            if (items == "") {
+                items = "<div style='font-size:13px;'>No items</div>";
+            }
+
+            finalHTML += "<div class='cat-card' onclick=\"showHide('cat" + i + "')\">";
+            finalHTML += "<table width='100%' class='cat-header'><tr>";
+            finalHTML += "<td>📁 " + thisCat + "</td>";
+            finalHTML += "<td align='right'><font color='darkgreen'>Total: ₹" + total + "</font></td>";
+            finalHTML += "</tr></table>";
+            finalHTML += "<div id='cat" + i + "' class='history-list'>";
+            finalHTML += items;
+            finalHTML += "</div>";
+            finalHTML += "</div>";
+        }
+
+        box.innerHTML = finalHTML;
+    }
+
+    function showHide(id) {
+        var el = document.getElementById(id);
+
+        if (el.style.display == "block") {
+            el.style.display = "none";
+        } else {
+            el.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BachatBuddy - History</title>
+    <link rel="stylesheet" href="side.css">
+    <script src="side.js"></script>
+</head>
+<body bgcolor="white">
+
+<!-- Sidebar Navigation -->
+<div id="sidebar">
+    <div class="close-btn" onclick="closeNav()">✖</div>
+    <a href="main.html">
+        <img src="Powder blue logo.png" width="115" height="120" class="hover-logo">
+    </a>
+    <a href="main.html">🏠 Home</a>
+    <a href="history.html">📜 History</a>
+    <a href="categories.html">🗂️ Categories</a>
+    <a href="Add.html">➕ Add</a>
+</div>
+
+<!-- Main Page Header Table -->
+<table width="100%" bgcolor="powderblue" cellpadding="25">
+    <tr>
+        <td width="10%">
+            <button class="menu-btn" onclick="openNav()"><img src="side.png" width="30" height="30"></button>
+        </td>
+        <td align="center" width="90%">
+            <font size="8"><b>🎓 BachatBuddy 🎓</b></font>
+            <br>
+            <font size="5">Your Pocket's Smartest Buddy</font>
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<!-- Summary Cards Table -->
+<table width="90%" align="center" cellpadding="15" cellspacing="10">
+    <tr>
+        <td width="33%" bgcolor="whitesmoke" align="center">
+            <font color="gray" size="2">BUDGET</font>
+            <br><br>
+            <font size="5"><b>₹<span id="histBudget">27500</span></b></font>
+        </td>
+        <td width="33%" bgcolor="mistyrose" align="center">
+            <font color="gray" size="2">TOTAL SPENT</font>
+            <br><br>
+            <font size="5"><b>₹<span id="histExpense">0</span></b></font>
+        </td>
+        <td width="33%" bgcolor="honeydew" align="center">
+            <font color="gray" size="2">SAVED</font>
+            <br><br>
+            <font size="5"><b>₹<span id="histSaved">0</span></b></font>
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<!-- Detailed Transaction Table -->
+<table width="90%" align="center" border="1" cellpadding="10" cellspacing="0" bgcolor="whitesmoke">
+    <tr bgcolor="powderblue">
+        <th width="25%">Date</th>
+        <th width="45%">Category</th>
+        <th width="30%">How Much Spent</th>
+    </tr>
+    
+    <tbody id="historyList">
+        <tr>
+            <td align="center">2026-10-12</td>
+            <td>Groceries</td>
+            <td align="center"><b>₹2500</b></td>
+        </tr>
+    </tbody>
+</table>
+
+<br>
+
+<!-- JavaScript for Data Handling -->
+<script>
+    var budget = localStorage.getItem("savedBudget");
+    var data = localStorage.getItem("savedExpenses");
+
+    if (budget != null) {
+        document.getElementById("histBudget").innerHTML = budget;
+    } else {
+        budget = 27500;
+    }
+
+    if (data != null) {
+        var list = JSON.parse(data);
+        var total = 0;
+        var tableContent = "";
+
+        for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            var amount = Number(item.amount);
+            total += amount;
+
+            tableContent += "<tr>" +
+                "<td align='center'>" + (item.date || "N/A") + "</td>" +
+                "<td>" + (item.title || item.name || item.desc || "Expense") + "</td>" +
+                "<td align='center'><b>₹" + amount + "</b></td>" +
+            "</tr>";
+        }
+
+        if (list.length > 0) {
+            document.getElementById("historyList").innerHTML = tableContent;
+        }
+        
+        document.getElementById("histExpense").innerHTML = total;
+        document.getElementById("histSaved").innerHTML = Number(budget) - total;
+    } else {
+        document.getElementById("histExpense").innerHTML = 2500;
+        document.getElementById("histSaved").innerHTML = Number(budget) - 2500;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BachatBuddy</title>
+    <link rel="stylesheet" href="side.css">
+    <script src="side.js"></script>
+</head>
+<body bgcolor="white">
+
+<div id="sidebar">
+    <div class="close-btn" onclick="closeNav()">✖</div>
+    <a href="main.html">
+        <img src="Powder blue logo.png" width="115" height="120" class="hover-logo">
+    </a>
+    <a href="main.html">🏠 Home</a>
+    <a href="history.html">📜 History</a>
+    <a href="categories.html">🗂️ Categories</a>
+    <a href="Add.html">➕ Add</a>
+</div>
+
+<table width="100%" bgcolor="powderblue" cellpadding="25">
+
+    <tr>
+        <td width="10%">
+            <button class="menu-btn" onclick="openNav()"><img src="side.png" width="30" height="30"></button>
+        </td>
+        <td align="center" width="90%">
+            <font size="8"><b>🎓 BachatBuddy 🎓</b></font>
+            <br>
+            <font size="5">Your Pocket's Smartest Buddy</font>
+        </td>
+    </tr>
+
+    <tr>
+        <td colspan="2">
+            <table width="100%" bgcolor="whitesmoke" cellpadding="15" border="1">
+                <tr>
+                    <td align="center">
+                        <font color="gray" size="3">TOTAL BALANCE</font>
+                        <br><br>
+                        <font size="8"><b>₹<span id="mainBudget">0</span></b></font>
+                        <br>
+                        <font color="gray" size="3">Available Balance</font>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <tr>
+        <td colspan="2">
+            <table width="100%" cellpadding="12">
+                <tr>
+                    <td width="50%" bgcolor="mistyrose" align="center">
+                        <font color="gray" size="3"> Total Expense</font>
+                        <br><br>
+                        <font size="8"><b>₹<span id="mainExpense">0</span></b></font>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <tr>
+        <td colspan="2">
+            <table width="100%" bgcolor="lightyellow" cellpadding="12" border="1">
+                <tr>
+                    <td align="center">
+                        <font color="gray" size="3"> TOTAL SAVED</font>
+                        <br><br>
+                        <font size="6"><b>₹<span id="mainSavings">0</span></b></font>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <tr>
+        <td colspan="2" align="center">
+            <font color="black" size="3">Save smart. Spend better.</font>
+        </td>
+    </tr>
+
+</table>
+
+<script>
+    var budget = localStorage.getItem("savedBudget");
+    var data = localStorage.getItem("savedExpenses");
+    var budgetVal = 0;
+    var totalExpense = 0;
+
+    if (budget != null) {
+        budgetVal = Number(budget);
+        document.getElementById("mainBudget").innerHTML = budgetVal;
+    }
+
+    if (data != null) {
+        var list = JSON.parse(data);
+
+        for (var i = 0; i < list.length; i++) {
+            totalExpense = totalExpense + Number(list[i].amount);
+        }
+
+        document.getElementById("mainExpense").innerHTML = totalExpense;
+    }
+
+    var savings = budgetVal - totalExpense;
+    document.getElementById("mainSavings").innerHTML = savings;
+</script>
+
+</body>
+</html>
